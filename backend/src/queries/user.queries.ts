@@ -1,8 +1,8 @@
 import { prisma } from '$prisma/client';
 import { UserDTO } from '$dtos/user.dto';
 import { UserMapper } from '$mappers/user.mapper';
-
 export class UserQueries {
+  //NOTIFICATIONS_REVIEW [Low] - use User respository here when calling database queries instead of directly in these class functions
   private mapper: UserMapper;
 
   constructor() {
@@ -10,6 +10,7 @@ export class UserQueries {
   }
 
   async findById(userId: string): Promise<UserDTO | null> {
+    //NOTIFICATIONS_REVIEW [Medium] - validation check on if current user can acccess the request userId
     const user = await prisma.user.findUnique({
       where: { id: userId },
     });

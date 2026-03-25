@@ -17,6 +17,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride());
 
 // Enable CORS - Cross Origin Resource Sharing
+// NOTIFICATIONS_REVIEW [HIGH] - origin: true allows any domain/origin to connect to our server
 app.use(cors({
   origin: true,
   credentials: true,

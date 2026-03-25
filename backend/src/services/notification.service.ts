@@ -31,17 +31,35 @@ export class NotificationService {
     }
   }
 
-  async markAsRead(notificationId: string) {
+  async markAsRead(notificationId: string, userId: string) {
     const notification = await prisma.notification.findUnique({
-      where: { id: notificationId },
+      where: { id: notificationId, userId },
     });
 
     if (!notification) {
       throw new Error('Notification not found');
     }
 
+    if (notification.readAt) {
+      return notification
+    }
+
     return prisma.notification.update({
       where: { id: notificationId },
+      data: { readAt: new Date() },
+    });
+  }
+
+  async markBatchAsRead(notificationIds: string[], userId: string) {
+    return prisma.notification.updateMany({
+      where: { id: { in: notificationIds }, userId, readAt: null },
+      data: { readAt: new Date() },
+    });
+  }
+
+  async markAllAsRead(userId: string) {
+    return prisma.notification.updateMany({
+      where: { userId, readAt: null },
       data: { readAt: new Date() },
     });
   }

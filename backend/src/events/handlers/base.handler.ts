@@ -1,8 +1,8 @@
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 import { BaseEvent } from '../base.event';
 
 export abstract class BaseEventHandler<T extends BaseEvent = BaseEvent> {
-  readonly id = uuidv4();
+  readonly id = randomUUID();
   
   /**
    * Event name this handler responds to

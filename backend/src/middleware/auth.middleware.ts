@@ -20,6 +20,7 @@ const prisma = new PrismaClient();
  * const userId = req.user.id;
  * const userEmail = req.user.email;
  */
+// NOTIFICATIONS_REVIEW [URGENT] - auth isn't secure, this is not production-ready.
 export const authMiddleware = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const userId = req.headers['x-auth-user-id'] as string;
